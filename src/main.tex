@@ -2,7 +2,7 @@
 %! Date = 3. 1. 2026.
 
 % Preamble
-\documentclass[11pt]{article}
+\documentclass[12pt]{article}
 
 % Packages
 \usepackage[margin = 2.54cm]{geometry} % for spacing around
@@ -42,8 +42,60 @@
 \usepackage{qrcode}
 \usepackage{listings}
 \usepackage{color}
+\usepackage{times}
 
 \onehalfspacing
+
+\documentclass[12pt]{article}
+
+% -------------------------
+% Packages
+% -------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{times}            % Times New Roman
+\usepackage{setspace}         % Line spacing
+\usepackage[a4paper,margin=2.54cm]{geometry}  % Margins
+\usepackage{titlesec}         % Control headings
+\usepackage{lipsum}           % Dummy text
+\usepackage{hyperref}         % For links
+\usepackage{xcolor}           % For colors in boxes
+\usepackage{tcolorbox}        % Alert boxes
+\usepackage{graphicx}         % Include images
+\usepackage{float}            % [H] option for figures
+\usepackage{listings}         % Code listings
+
+% -------------------------
+% Line spacing
+% -------------------------
+\onehalfspacing  % 1.5 line spacing
+
+% -------------------------
+% Heading formatting
+% -------------------------
+% Main headings (size 14, bold)
+\titleformat{\section}
+  {\normalfont\bfseries\fontsize{14}{16}\selectfont}{\thesection}{1em}{}
+
+% Subheadings (size 12, bold)
+\titleformat{\subsection}
+  {\normalfont\bfseries\fontsize{12}{14}\selectfont}{\thesubsection}{1em}{}
+
+% -------------------------
+% tcolorbox alert style
+% -------------------------
+\tcbset{
+    alertbox/.style={
+        colback=yellow!10,
+        colframe=red!80!black,
+        fonttitle=\bfseries,
+        coltitle=red!80!black,
+        boxrule=0.8pt,
+        arc=4pt,
+        left=2mm, right=2mm, top=1mm, bottom=1mm
+    }
+}
+
 
 % Setting up the fancy page style
 \fancypagestyle{customStyle}{
@@ -312,6 +364,33 @@
 		Working closely with my mentor, Haris, I learned the importance of clear communication, careful documentation, and iterative
 		improvement. Overall, the experience greatly contributed to both my professional growth, by developing technical expertise and
 		teamwork skills, and my personal growth, by building confidence in tackling complex, real-world problems.
+
+	\section{Conclusions and Recommendations}
+
+		\subsection{Summary of Accomplishments and Skills}
+		My internship at \textbf{Kodeks d.o.o} in Sarajevo provided a bridge between academic knowledge and practical application. During this period, I achieved several key accomplishments:
+		\begin{itemize}
+			\item Developed multiple \textbf{Python scripts for network automation} using Netmiko and related protocols.
+			\item Built a \textbf{backend system with Django and MySQL} to manage network device data efficiently.
+			\item Gained proficiency in software development best practices, including version control, modular design, and collaborative code review.
+		\end{itemize}
+
+		\noindent The experience strengthened my technical skills in networking, web development, and AI integration, and enhanced professional skills such as teamwork, documentation, and problem-solving.
+
+		\subsection{Reflection on Objectives}
+		The work I completed directly addressed the objectives I set at the start of the internship. I successfully learned and applied Python programming for real-world network tasks, explored AI tools, and gained practical experience with backend frameworks. These outcomes confirmed my initial learning goals and provided a meaningful understanding of how theoretical concepts are applied in professional software development.
+
+		\subsection{Recommendations and Further Development}
+		Based on my experience, I propose several recommendations:
+		\begin{itemize}
+			\item Implement full \textbf{CI/CD pipelines} for future projects to improve deployment efficiency and software reliability.
+			\item Expand the AI chatbot project to a fully functional system that can interact with the network team in natural language.
+			\item Develop additional tools for network monitoring and automation to further streamline operations.
+			\item Encourage structured mentorship and documentation practices to support new interns or team members in complex projects.
+		\end{itemize}
+
+		\subsection{Final Remarks}
+		Overall, the internship was an invaluable experience. It not only allowed me to achieve my goals but also prepared me for success in the fast-evolving field of computer science and engineering. The projects I completed, combined with the professional skills I developed, will serve as a strong foundation for future academic and career endeavors.
 \pagebreak
 	\appendix
 	\section{Code Listings}
