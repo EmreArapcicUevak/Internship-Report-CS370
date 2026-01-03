@@ -64,7 +64,7 @@
 \graphicspath{{../Images/}}
 
 \AddToShipoutPictureBG{
-	\ifthenelse{\value{page}<4}{}{%
+	\ifthenelse{\value{page}<2}{}{%
 		\begin{tikzpicture}[remember picture,overlay]
 			\node [opacity=0.1, at=(current page.center)] {
 				\includegraphics[width=0.5\paperwidth]{IUS Logo}
@@ -114,4 +114,7 @@
 		\end{minipage}
 	\end{titlepage}
 
+	\pagebreak
+	\tableofcontents
+	\pagebreak
 \end{document}
