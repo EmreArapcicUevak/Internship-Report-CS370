@@ -40,6 +40,8 @@
 \usepackage{subcaption}
 \usepackage{float}
 \usepackage{qrcode}
+\usepackage{listings}
+\usepackage{color}
 
 \onehalfspacing
 
@@ -51,6 +53,31 @@
 	\renewcommand{\footrulewidth}{1pt}
 }
 \pagestyle{customStyle}
+
+
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.97,0.97,0.97}
+
+\lstdefinestyle{pythonstyle}{
+  backgroundcolor=\color{backcolour},
+  commentstyle=\color{codegray}\itshape,
+  keywordstyle=\color{blue}\bfseries,
+  stringstyle=\color{codepurple},
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  numbers=left,
+  numberstyle=\tiny\color{codegray},
+  showspaces=false,
+  showstringspaces=false,
+  showtabs=false,
+  captionpos=b
+	aboveskip=1em,
+	belowskip=1em,
+}
+
+\lstset{style=pythonstyle}
 
 % Setting up hyperref options
 \hypersetup {
@@ -146,5 +173,105 @@
 		the preparation of this report have been appropriately acknowledged.
 
 
+	\pagebreak
+	\appendix
+	\section{Code Listings}
+	\label{sec:code listings}
+		\subsection{Parsers}
+		\label{subsec:parsers}
+
+			\lstinputlisting[
+			  language=Python,
+			  caption={show cdp neighbors command parser},
+			  label={lst:show cdp neighbors parser}
+			]{../Code/netmiko_scripts/parsers/show_cdp_neighbors_parser.py}
+
+			\lstinputlisting[
+			  language=Python,
+			  caption={show ip interface parser},
+			  label={lst:show ip interface parser}
+			]{../Code/netmiko_scripts/parsers/show_ip_interface_parser.py}
+
+			\lstinputlisting[
+				language=Python,
+				caption={show lldp parser},
+				label={lst:show lldp parser}
+			]{../Code/netmiko_scripts/parsers/show_lldp_parser.py}
+
+			\lstinputlisting[
+				language=Python,
+				caption={show run parser},
+				label={lst:show run parser}
+			]{../Code/netmiko_scripts/parsers/show_run_parser.py}
+
+			\lstinputlisting[
+				language=Python,
+				caption={show version parser},
+				label={lst:show version parser}
+			]{../Code/netmiko_scripts/parsers/show_version_parser.py}
+
+		\pagebreak
+		\subsection{Netmiko scripts}
+			\lstinputlisting[
+				language=Python,
+				caption={create vlan},
+				label={lst:create vlan}
+			]{../Code/netmiko_scripts/create-vlan.py}
+
+			\lstinputlisting[
+				language=Python,
+				caption={device config},
+				label={lst:device config}
+			]{../Code/netmiko_scripts/device_config.py}
+
+			\lstinputlisting[
+				language=Python,
+				caption={set hostname},
+				label={lst:set hostname}
+			]{../Code/netmiko_scripts/set_hostname.py}
+
+			\lstinputlisting[
+				language=Python,
+				caption={show cdp},
+				label={lst:show cdp}
+			]{../Code/netmiko_scripts/show_cdp.py}
+
+			\lstinputlisting[
+				language=Python,
+				caption={show interface},
+				label={lst:show interface}
+			]{../Code/netmiko_scripts/show_interface.py}
+
+			\pagebreak
+			\lstinputlisting[
+				language=Python,
+				caption={show inventory},
+				label={lst:show inventory}
+			]{../Code/netmiko_scripts/show_inventory.py}
+
+			\lstinputlisting[
+				language=Python,
+				caption={show lldp},
+				label={lst:show lldp}
+			]{../Code/netmiko_scripts/show_lldp.py}
+
+			\lstinputlisting[
+				language=Python,
+				caption={show run},
+				label={lst:show run}
+			]{../Code/netmiko_scripts/show_run.py}
+
+			\lstinputlisting[
+				language=Python,
+				caption={show version},
+				label={lst:show version}
+			]{../Code/netmiko_scripts/show_version.py}
+
+			\pagebreak
+			\lstinputlisting[
+				language=Python,
+				caption={show vlan},
+				label={lst:show vlan}
+			]{../Code/netmiko_scripts/show_vlan.py}
 
 \end{document}
