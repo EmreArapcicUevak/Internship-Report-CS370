@@ -202,6 +202,60 @@
 		\noindent By the end of the internship, I achieved these goals. I successfully automated network devices using \textbf{Netmiko}, developed server-side applications with \textbf{Django}, connected to databases with \textbf{MySQL}, and created AI chatbots using \textbf{LangChain}. Additionally, I improved key coding practices, including modular project design, code review, and writing clear documentation, skills critical for collaborative development in professional environments. \\
 
 		\noindent For more information about the code please refer to Appendix~\ref{sec:code listings}
+
+
+	\section{Description of Work}
+
+		\subsection{Setting Up the Development Environment}
+		At the beginning of the internship, I learned how the company manages projects using \textbf{GitHub}. The main branch was protected, requiring code review before merging, which improved code quality and reduced errors in production. Although we considered setting up \textbf{Continuous Integration and Continuous Deployment (CI/CD)} pipelines, we prioritized the most critical parts of the project due to time and manpower constraints.
+		Through this process, I learned to collaborate effectively, track code changes, work on different features separately, and review others' code.
+
+		\subsection{Network Automation with Netmiko}
+		I explored \textbf{Netmiko}, a Python library for managing network devices over SSH. My tasks included:
+		\begin{itemize}
+			\item Connecting securely to network switches and routers.
+			\item Running tests and changing settings at various access levels.
+			\item Parsing command outputs using \textbf{regular expressions} to extract meaningful information. (See Appendix~\ref{subsec:parsers})
+		\end{itemize}
+		After mastering parsers for various commands, I developed multiple Netmiko scripts (See Appendix~\ref{subsec:netmiko scripts}) to automate network tasks for KCUS, such as:
+		\begin{itemize}
+			\item Gathering device information (hostname, IP address, OS version, etc.).
+			\item Checking the status of critical services.
+			\item Automating configuration changes across multiple devices.
+		\end{itemize}
+
+		\subsection{Backend Development with Django and MySQL}
+		After completing the network automation scripts, I focused on backend development using \textbf{Django} and \textbf{MySQL}. The system was designed to store device information, perform scheduled tasks, and communicate with the front-end interface. Key accomplishments included:
+		\begin{itemize}
+			\item Designing a MySQL database for all network devices at KCUS.
+			\item Building \textbf{RESTful APIs} to securely connect the front end and back end.
+			\item Encrypting sensitive information such as usernames and passwords.
+			\item Organizing the Django project into modular apps to facilitate updates and scalability.
+		\end{itemize}
+		This experience helped me understand how databases, APIs, and server-side frameworks integrate into a complete software system.
+
+		\subsection{IP Phone Search Agent}
+		Finding IP phones on a dynamic network was a significant challenge. I implemented a \textbf{Depth-First Search (DFS) Online Agent} to:
+		\begin{itemize}
+			\item Locate devices using customer data.
+			\item Track device identifiers to determine network paths.
+			\item Adapt to real-time network changes without a fixed topology.
+		\end{itemize}
+		The agent used Netmiko scripts with previously built parsers, checked CDP neighbors, and read MAC address tables to dynamically locate devices. This solution improved efficiency for staff locating network devices.
+
+		\subsection{AI Chatbot Development with LangChain}
+		Finally, I worked with \textbf{LangChain} to develop an AI chatbot for the network team. The chatbot aimed to allow users to perform network tasks using natural language commands, such as ``Find IP phone 123,'' instead of executing complex terminal commands.
+		Although the complete setup was not finished during the internship, this project provided a strong foundation for integrating AI tools into network management workflows.
+
+		\subsection{Technologies, Tools, and Frameworks Used}
+		Throughout the internship, I utilized the following technologies:
+		\begin{itemize}
+			\item \textbf{Python} and \textbf{Netmiko} for network automation.
+			\item \textbf{Django} and \textbf{MySQL} for backend development.
+			\item \textbf{Git/GitHub} for version control and project management.
+			\item \textbf{LangChain} for AI chatbot development.
+			\item Regular expressions for parsing command outputs.
+		\end{itemize}
 \pagebreak
 	\appendix
 	\section{Code Listings}
@@ -241,6 +295,8 @@
 
 		\pagebreak
 		\subsection{Netmiko scripts}
+		\label{subsec:netmiko scripts}
+
 			\lstinputlisting[
 				language=Python,
 				caption={create vlan},
