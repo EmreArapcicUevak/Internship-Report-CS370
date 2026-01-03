@@ -242,6 +242,23 @@
 			\item Adapt to real-time network changes without a fixed topology.
 		\end{itemize}
 		The agent used Netmiko scripts with previously built parsers, checked CDP neighbors, and read MAC address tables to dynamically locate devices. This solution improved efficiency for staff locating network devices.
+	
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=0.6\textwidth, trim={0 4cm 0 0}, clip]{AI Problems}
+			\caption{Example of the IP Phone search problem}
+			\label{fig:ip phone problem}
+		\end{figure}
+
+		\noindent Figure~\ref{fig:ip phone problem} shows a toy problem of the problem that we were trying to solve. The clinical center
+		at Sarajevo had an issue that they had a complex network and when an IP phone went down and or malfunctioned they needed to find
+		on what switch the phone was connected to. The issue with this was that there were so many switches, and the method they were using
+		(going switch by switch and checking what phones devices were connected to it) was slow, and they were in need of automating the problem. \\
+
+		\noindent When looking at the Figure~\ref{fig:ip phone problem} keep in mind that the searching agent had no idea of the topology
+		of the network, since the staff had a tendency to change the network a lot, and that the agent could start from any of the provided
+		switches as its starting point, and had to try its best to find the switch containing the IP phone.
+
 
 		\subsection{AI Chatbot Development with LangChain}
 		Finally, I worked with \textbf{LangChain} to develop an AI chatbot for the network team. The chatbot aimed to allow users to perform network tasks using natural language commands, such as ``Find IP phone 123,'' instead of executing complex terminal commands.
