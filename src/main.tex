@@ -228,11 +228,12 @@
 		After completing the network automation scripts, I focused on backend development using \textbf{Django} and \textbf{MySQL}. The system was designed to store device information, perform scheduled tasks, and communicate with the front-end interface. Key accomplishments included:
 		\begin{itemize}
 			\item Designing a MySQL database for all network devices at KCUS.
-			\item Building \textbf{RESTful APIs} to securely connect the front end and back end.
+			\item Building \textbf{RESTful APIs} to securely connect the front end and back end. (See Listing~\ref{lst:database views})
 			\item Encrypting sensitive information such as usernames and passwords.
 			\item Organizing the Django project into modular apps to facilitate updates and scalability.
 		\end{itemize}
-		This experience helped me understand how databases, APIs, and server-side frameworks integrate into a complete software system.
+		This experience helped me understand how databases, APIs, and server-side frameworks integrate into a complete software system. \\
+		\noindent For more details please check out the Appendix~\ref{subsec:database}
 
 		\subsection{IP Phone Search Agent}
 		Finding IP phones on a dynamic network was a significant challenge. I implemented a \textbf{Depth-First Search (DFS) Online Agent} to:
@@ -376,4 +377,19 @@
 				label={lst:show vlan}
 			]{../Code/netmiko_scripts/show_vlan.py}
 
+		\subsection{Database Interface}
+		\label{subsec:database}
+			\noindent This part of the Appendix covers the code that connected the backend with the MySQL database
+
+			\lstinputlisting[
+				language=Python,
+				caption={database models},
+				label={lst:database models}
+			]{../Code/database_interface/models.py}
+
+			\lstinputlisting[
+				language=Python,
+				caption={database views},
+				label={lst:database views}
+			]{../Code/database_interface/views.py}
 \end{document}
